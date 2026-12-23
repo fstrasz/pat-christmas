@@ -194,6 +194,8 @@ const PAGES = [
   {type:"tribute", from:"Kaily", rel:"Your granddaughter", src:"art/kaily.jpg"},
   {type:"photo", src:"art/kaily_2.jpg"},
   {type:"photo", src:"art/photo_horse.jpg"},
+  {type:"section", title:"From Your Husband", note:"for my dearest Patricia Ann", husband:true},
+  {type:"msg", from:"Lynn", rel:"Your husband", sig:"Lynn", title:"My Soul Mate & Best Friend", body:["How lucky am I to have found my soul mate, best friend and love of my life all rolled up into one amazing woman? May we have many more Christmases together, my dearest Patricia Ann."]},
   {type:"closing"}
 ];
 
@@ -228,13 +230,14 @@ function pageHTML(p){
     const kids=p.title.includes("Children");
     const row=p.inlaws?hangRow([['o4',62,34,.3],['o2',62,34,.6]]):kids?hangRow([['o1',74,26,.3],['o2',74,26,.6],['o3',74,26,.9]])
                   :hangRow([['o4',42,40,.3],['o3',42,64,.45],['o1',42,84,.6],['o4',42,84,.75],['o2',42,64,.9],['o1',42,40,1.05]]);
+    if(p.husband) return `<div class="bgpaper"></div><div class="center">${hangRow([['o2',70,40,.3],['o1',70,40,.6]])}<h2>${p.title}</h2><svg class="heart" viewBox="0 0 40 36" style="width:46px;margin:6px auto 0;display:block"><path d="M20 34 C 8 25, 2 18, 2 11 A 9 9 0 0 1 20 7 A 9 9 0 0 1 38 11 C 38 18, 32 25, 20 34 Z" fill="none" stroke="#b8924a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 28 C 12 22, 8 17, 8 12.5 A 5.5 5.5 0 0 1 20 11 A 5.5 5.5 0 0 1 32 12.5 C 32 17, 28 22, 20 28 Z" fill="#c9a2a2" opacity=".55"/></svg><p>${p.note}</p></div>`;
     return `<div class="bgpaper"></div><div class="center">${row}<h2>${p.inlaws?'From Your<br><span style="white-space:nowrap">Children-in-Law</span>':p.title}</h2><p>${p.note}</p></div>`;
   }
   if(p.type==="tribute") return `<div class="bgpaper"></div><div class="tribute"><div class="rel">${p.rel}</div><div class="name">${p.from}</div><svg class="heart" viewBox="0 0 40 36"><path d="M20 34 C 8 25, 2 18, 2 11 A 9 9 0 0 1 20 7 A 9 9 0 0 1 38 11 C 38 18, 32 25, 20 34 Z" fill="none" stroke="#b8924a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 28 C 12 22, 8 17, 8 12.5 A 5.5 5.5 0 0 1 20 11 A 5.5 5.5 0 0 1 32 12.5 C 32 17, 28 22, 20 28 Z" fill="#c9a2a2" opacity=".55"/></svg><div class="timg"><img data-src="${p.src}" alt=""></div></div>`;
   if(p.type==="photo") return `<div class="bgpaper"></div><div class="photo"><figure><img data-src="${p.src}" alt="">${p.cap?`<figcaption>${p.cap}</figcaption>`:""}</figure></div>`;
   if(p.type==="closing"){
-    const n=PAGES.filter(q=>q.type==="msg"||q.type==="tribute").map(q=>q.from), i=n.indexOf("Liz");
-    return `<div class="bgpaper"></div><div class="center">${flake}<h2>We love you</h2><p>Merry Christmas, Mom &amp; Grandma</p><div class="names">${n.slice(0,i).join(" · ")}<br>${n.slice(i).join(" · ")}</div></div>`;
+    const n=PAGES.filter(q=>(q.type==="msg"||q.type==="tribute")&&q.from!=="Lynn").map(q=>q.from), i=n.indexOf("Liz"), hb=PAGES.some(q=>q.from==="Lynn");
+    return `<div class="bgpaper"></div><div class="center">${flake}<h2>We love you</h2><p>Merry Christmas, Mom &amp; Grandma</p><div class="names">${n.slice(0,i).join(" · ")}<br>${n.slice(i).join(" · ")}${hb?"<br>&amp; Lynn":""}</div></div>`;
   }
   let h=`<div class="bgpaper"></div><div class="content"><div class="rel">${p.rel}</div><div class="name">${p.from}</div>${flake}<div class="msg">`;
   if(!p.body) h+=`<div class="soon"><img src="art/o2.png" alt="">${p.from}’s message is on its way…</div>`;
