@@ -256,16 +256,33 @@ function go(n){
   document.body.classList.toggle("reading",PAGES[n].type==="msg");
 }
 let fsTried=false;
-function goFull(){if(fsTried)return;fsTried=true;if(Math.min(innerWidth,innerHeight)<600)return;
-  const d=document.documentElement,r=d.requestFullscreen||d.webkitRequestFullscreen;try{const x=r&&r.call(d);if(x&&x.catch)x.catch(()=>{})}catch(e){}}
-['click','keydown','touchend'].forEach(t=>document.addEventListener(t,goFull,{once:false}));
-document.getElementById("next").onclick=()=>go(cur+1);
-document.getElementById("prev").onclick=()=>go(cur-1);
-document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" ")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+function repaint(){fit();const s=document.querySelector(".stage");if(!s)return;s.style.display="none";void s.offsetHeight;s.style.display="";}
+["fullscreenchange","webkitfullscreenchange"].forEach(t=>document.addEventListener(t,()=>{requestAnimationFrame(repaint);setTimeout(repaint,250)}));
+function goFull(){
+  if(fsTried)return Promise.resolve(false);fsTried=true;
+  if(Math.min(innerWidth,innerHeight)<600)return Promise.resolve(false);
+  const d=document.documentElement,r=d.requestFullscreen||d.webkitRequestFullscreen;
+  if(!r)return Promise.resolve(false);
+  return new Promise(res=>{let done=false;const f=ok=>{if(!done){done=true;res(ok)}};
+    document.addEventListener("fullscreenchange",()=>f(true),{once:true});
+    document.addEventListener("webkitfullscreenchange",()=>f(true),{once:true});
+    setTimeout(()=>f(false),900);
+    try{const x=r.call(d);if(x&&x.catch)x.catch(()=>f(false))}catch(e){f(false)}});
+}
+let busy=false;
+function nav(n){
+  if(busy)return;
+  if(!fsTried){busy=true;goFull().then(()=>{setTimeout(()=>{repaint();requestAnimationFrame(()=>{busy=false;go(n)})},120)});return;}
+  go(n);
+}
+dotsEl.querySelectorAll(".dot").forEach((d,i)=>d.onclick=()=>nav(i));
+document.getElementById("next").onclick=e=>{e.stopPropagation();nav(cur+1)};
+document.getElementById("prev").onclick=e=>{e.stopPropagation();nav(cur-1)};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" ")nav(cur+1);if(e.key==="ArrowLeft")nav(cur-1)});
 let sx=0,sy=0;
 document.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-document.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)go(cur+(dx<0?1:-1))},{passive:true});
-els[0].addEventListener("click",()=>{if(cur===0)go(1)});
+document.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)nav(cur+(dx<0?1:-1))},{passive:true});
+els[0].addEventListener("click",()=>{if(cur===0)nav(1)});
 go(0); fit(); setTimeout(fit,300);
 
 /* ======== SNOW ======== */
