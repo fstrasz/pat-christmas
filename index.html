@@ -229,7 +229,7 @@ function pageHTML(p){
   if(p.type==="tribute") return `<div class="bgpaper"></div><div class="tribute"><div class="rel">${p.rel}</div><div class="name">${p.from}</div><svg class="heart" viewBox="0 0 40 36"><path d="M20 34 C 8 25, 2 18, 2 11 A 9 9 0 0 1 20 7 A 9 9 0 0 1 38 11 C 38 18, 32 25, 20 34 Z" fill="none" stroke="#b8924a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 28 C 12 22, 8 17, 8 12.5 A 5.5 5.5 0 0 1 20 11 A 5.5 5.5 0 0 1 32 12.5 C 32 17, 28 22, 20 28 Z" fill="#c9a2a2" opacity=".55"/></svg><div class="timg"><img data-src="${p.src}" alt=""></div></div>`;
   if(p.type==="photo") return `<div class="bgpaper"></div><div class="photo"><figure><img data-src="${p.src}" alt="">${p.cap?`<figcaption>${p.cap}</figcaption>`:""}</figure></div>`;
   if(p.type==="closing"){
-    const n=PAGES.filter(q=>q.type==="msg").map(q=>q.from), i=n.indexOf("Liz");
+    const n=PAGES.filter(q=>q.type==="msg"||q.type==="tribute").map(q=>q.from), i=n.indexOf("Liz");
     return `<div class="bgpaper"></div><div class="center">${flake}<h2>We love you</h2><p>Merry Christmas, Mom &amp; Grandma</p><div class="names">${n.slice(0,i).join(" · ")}<br>${n.slice(i).join(" · ")}</div></div>`;
   }
   let h=`<div class="bgpaper"></div><div class="content"><div class="rel">${p.rel}</div><div class="name">${p.from}</div>${flake}<div class="msg">`;
