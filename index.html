@@ -222,8 +222,8 @@ function pageHTML(p){
                   :hangRow([['o4',42,40,.3],['o3',42,64,.45],['o1',42,84,.6],['o4',42,84,.75],['o2',42,64,.9],['o1',42,40,1.05]]);
     return `<div class="bgpaper"></div><div class="center">${row}<h2>${p.title}</h2><p>${p.note}</p></div>`;
   }
-  if(p.type==="tribute") return `<div class="bgpaper"></div><div class="tribute"><div class="rel">${p.rel}</div><div class="name">${p.from}</div><svg class="heart" viewBox="0 0 40 36"><path d="M20 34 C 8 25, 2 18, 2 11 A 9 9 0 0 1 20 7 A 9 9 0 0 1 38 11 C 38 18, 32 25, 20 34 Z" fill="none" stroke="#b8924a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 28 C 12 22, 8 17, 8 12.5 A 5.5 5.5 0 0 1 20 11 A 5.5 5.5 0 0 1 32 12.5 C 32 17, 28 22, 20 28 Z" fill="#c9a2a2" opacity=".55"/></svg><div class="timg"><img src="${p.src}" alt=""></div></div>`;
-  if(p.type==="photo") return `<div class="bgpaper"></div><div class="photo"><figure><img src="${p.src}" alt="">${p.cap?`<figcaption>${p.cap}</figcaption>`:""}</figure></div>`;
+  if(p.type==="tribute") return `<div class="bgpaper"></div><div class="tribute"><div class="rel">${p.rel}</div><div class="name">${p.from}</div><svg class="heart" viewBox="0 0 40 36"><path d="M20 34 C 8 25, 2 18, 2 11 A 9 9 0 0 1 20 7 A 9 9 0 0 1 38 11 C 38 18, 32 25, 20 34 Z" fill="none" stroke="#b8924a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 28 C 12 22, 8 17, 8 12.5 A 5.5 5.5 0 0 1 20 11 A 5.5 5.5 0 0 1 32 12.5 C 32 17, 28 22, 20 28 Z" fill="#c9a2a2" opacity=".55"/></svg><div class="timg"><img data-src="${p.src}" alt=""></div></div>`;
+  if(p.type==="photo") return `<div class="bgpaper"></div><div class="photo"><figure><img data-src="${p.src}" alt="">${p.cap?`<figcaption>${p.cap}</figcaption>`:""}</figure></div>`;
   if(p.type==="closing"){
     const n=PAGES.filter(q=>q.type==="msg").map(q=>q.from), i=n.indexOf("Liz");
     return `<div class="bgpaper"></div><div class="center">${flake}<h2>We love you</h2><p>Merry Christmas, Mom &amp; Grandma</p><div class="names">${n.slice(0,i).join(" · ")}<br>${n.slice(i).join(" · ")}</div></div>`;
@@ -248,7 +248,8 @@ let cur=0;
 function go(n){
   n=Math.max(0,Math.min(PAGES.length-1,n));
   els.forEach((el,i)=>{el.classList.toggle("turned",i<n);el.classList.toggle("active",i===n);clearTimeout(el._t);
-    if(i<n-1)el._t=setTimeout(()=>el.classList.add("hidden"),1100);else el.classList.remove("hidden");});
+    if(i<n-1||i>n+1)el._t=setTimeout(()=>el.classList.add("hidden"),1100);else el.classList.remove("hidden");
+    if(i>=n-2&&i<=n+2)el.querySelectorAll("img[data-src]").forEach(im=>{im.src=im.dataset.src;im.removeAttribute("data-src")});});
   cur=n; document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("on",i===n));
   document.getElementById("prev").disabled=n===0; document.getElementById("next").disabled=n===PAGES.length-1;
   if(n>0)document.getElementById("tap").style.display="none";
@@ -265,6 +266,7 @@ let sx=0,sy=0;
 document.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 document.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)nav(cur+(dx<0?1:-1))},{passive:true});
 els[0].addEventListener("click",()=>{if(cur===0)nav(1)});
+els.forEach((el,i)=>{if(i>1)el.classList.add("hidden")});
 go(0); fit(); setTimeout(fit,300);
 
 /* ======== SNOW ======== */
