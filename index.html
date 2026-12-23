@@ -162,6 +162,7 @@ const PAGES = [
   {type:"msg", from:"Steve", rel:"Your son", title:"Every Time, You Were There", body:["I have so many memories to choose from but here are some that stand out and are in no particular order.", "- When we spent a week in Atlanta MI at the cabin. Mackinac Island and the fort. Riding the tandem bike around the island.", "- The time you said in a casual conversation how you liked shots of tequila. I was thinking, “Who is this?”", "- I remember when you and Robin picked me up in Orlando to literally save my life.", "- The numerous phone calls to let me vent on my life and how you did not judge me.", "- The numerous Oktoberfest, especially the one where I videoed you falling off the bench.", "- First night euphoria at the Delray Condo.", "- Watching you make my children homemade buttermilk pancakes on our weekends together.", "- I think what I think of most is just how you have been there for me and my family, every time."]},
   {type:"photo", src:"art/steve_1.jpg", cap:"From Steve"},
   {type:"photo", src:"art/steve_2.jpg", cap:"From Steve"},
+  {type:"section", title:"From Your Children-in-Law", note:"grateful to call you Mom", inlaws:true},
   {type:"msg", from:"Cindy", rel:"Your daughter-in-law", title:"Bloomington Weekends & Nashville Shopping", body:[
     "I have so many fond memories and thoughts of your Mom. I think what I want to focus on, was the time after I first joined your family. Scott and I spent many fun weekends with She and Lynn in Bloomington. I was just setting up a household and Pat and I spent so much time together in Nashville shopping. I will always cherish that time together."
   ]},
@@ -222,9 +223,9 @@ function pageHTML(p){
   if(p.type==="cover") return `<div class="blur"></div><div class="art"><div class="frame">${coverSVG()}<div class="t"><h1>Merry Christmas</h1><div class="sub">Mom &amp; Grandma</div></div></div></div>`;
   if(p.type==="section"){
     const kids=p.title.includes("Children");
-    const row=kids?hangRow([['o1',74,26,.3],['o2',74,26,.6],['o3',74,26,.9]])
+    const row=p.inlaws?hangRow([['o4',62,34,.3],['o2',62,34,.6]]):kids?hangRow([['o1',74,26,.3],['o2',74,26,.6],['o3',74,26,.9]])
                   :hangRow([['o4',42,40,.3],['o3',42,64,.45],['o1',42,84,.6],['o4',42,84,.75],['o2',42,64,.9],['o1',42,40,1.05]]);
-    return `<div class="bgpaper"></div><div class="center">${row}<h2>${p.title}</h2><p>${p.note}</p></div>`;
+    return `<div class="bgpaper"></div><div class="center">${row}<h2>${p.inlaws?'From Your<br><span style="white-space:nowrap">Children-in-Law</span>':p.title}</h2><p>${p.note}</p></div>`;
   }
   if(p.type==="tribute") return `<div class="bgpaper"></div><div class="tribute"><div class="rel">${p.rel}</div><div class="name">${p.from}</div><svg class="heart" viewBox="0 0 40 36"><path d="M20 34 C 8 25, 2 18, 2 11 A 9 9 0 0 1 20 7 A 9 9 0 0 1 38 11 C 38 18, 32 25, 20 34 Z" fill="none" stroke="#b8924a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 28 C 12 22, 8 17, 8 12.5 A 5.5 5.5 0 0 1 20 11 A 5.5 5.5 0 0 1 32 12.5 C 32 17, 28 22, 20 28 Z" fill="#c9a2a2" opacity=".55"/></svg><div class="timg"><img data-src="${p.src}" alt=""></div></div>`;
   if(p.type==="photo") return `<div class="bgpaper"></div><div class="photo"><figure><img data-src="${p.src}" alt="">${p.cap?`<figcaption>${p.cap}</figcaption>`:""}</figure></div>`;
