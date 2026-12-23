@@ -75,6 +75,8 @@
   .page.active .row .h{animation:drop 1s cubic-bezier(.34,1.4,.64,1) both, sway 4s ease-in-out infinite alternate}
   .names{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.8;color:var(--ink);margin-top:20px}
 
+  .music{position:fixed;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:none;background:rgba(255,255,255,.85);color:var(--navy);font-size:19px;line-height:42px;text-align:center;cursor:pointer;z-index:7;box-shadow:0 4px 14px -4px rgba(30,50,70,.35);padding:0}
+  .music.off{opacity:.55;text-decoration:line-through}
   /* ---------- nav ---------- */
   .nav{position:fixed;left:0;right:0;bottom:12px;height:50px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:6}
   .nav button{width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.85);color:var(--navy);font-size:20px;cursor:pointer;box-shadow:0 4px 14px -4px rgba(30,50,70,.35)}
@@ -134,6 +136,7 @@
 <canvas id="snow"></canvas>
 <div class="stage"><div class="book" id="book"></div></div>
 <div class="tap" id="tap">TAP OR CLICK TO OPEN</div>
+<audio id="song" src="art/angels.mp3" loop preload="none"></audio><button class="music off" id="music" aria-label="Music on or off" title="Music">&#9835;</button>
 <div class="nav"><button id="prev" aria-label="Previous page">&#8592;</button><div class="dots" id="dots"></div><button id="next" aria-label="Next page">&#8594;</button></div>
 
 <script>
@@ -269,6 +272,16 @@ document.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx
 els[0].addEventListener("click",()=>{if(cur===0)nav(1)});
 els.forEach((el,i)=>{if(i>1)el.classList.add("hidden")});
 go(0); fit(); setTimeout(fit,300);
+
+/* ======== MUSIC: Angels We Have Heard on High (piano, Kevin MacLeod, public domain) ======== */
+(function(){const a=document.getElementById("song"),b=document.getElementById("music");let on=false,started=false,fi;
+ function fade(){clearInterval(fi);a.volume=0;fi=setInterval(()=>{a.volume=Math.min(.5,a.volume+.025);if(a.volume>=.5)clearInterval(fi)},80);}
+ function play(){const pr=a.play();on=true;b.classList.remove("off");fade();if(pr&&pr.catch)pr.catch(()=>{on=false;b.classList.add("off")});}
+ function stop(){a.pause();on=false;b.classList.add("off");}
+ b.addEventListener("click",e=>{e.stopPropagation();started=true;on?stop():play();});
+ function first(e){if(started||(e&&e.target&&e.target.closest&&e.target.closest("#music")))return;started=true;play();["pointerdown","keydown","touchend"].forEach(t=>removeEventListener(t,first,true));}
+ ["pointerdown","keydown","touchend"].forEach(t=>addEventListener(t,first,true));
+})();
 
 /* ======== SNOW ======== */
 (function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
