@@ -1,0 +1,271 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Pat book</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="art/cover_base.jpg"><link rel="preload" as="image" href="art/o1.png"><link rel="preload" as="image" href="art/o2.png"><link rel="preload" as="image" href="art/o3.png"><link rel="preload" as="image" href="art/o4.png">
+
+<style>
+:root{--navy:#24425e;--blue:#5d7a92;--ink:#26384a;--gold:#b8924a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:'Lora',Georgia,serif;color:var(--ink)}
+@page{size:10in 10in;margin:0}
+.sheet{width:1000px;height:1000px;position:relative;overflow:hidden;background:#f3f7fa;margin:0 auto 20px;page-break-after:always;break-after:page}
+@media print{body{background:none}.sheet{margin:0}}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#f6f9fb 0%,#e9f0f5 60%,#dbe6ee 100%)}
+.bg::after{content:"";position:absolute;top:-4%;bottom:-4%;left:50%;width:760px;transform:translateX(-50%);background:url(art/page_bg.jpg) center/100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+/* cover */
+.cov .blur{position:absolute;inset:-40px;background:url(art/cover_base.jpg) center/cover;filter:blur(22px) brightness(1.04)}
+.cov .frame{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:1696/2528;height:1000px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.cov svg{position:absolute;inset:0;width:100%;height:100%}
+.cov .t{position:absolute;left:0;right:0;top:57.5%;text-align:center;color:var(--navy)}
+.cov h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:101px;line-height:1;text-shadow:0 1px 14px rgba(255,255,255,.95)}
+.cov .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:40px;margin-top:12px;text-shadow:0 1px 10px #fff}
+/* centered pages */
+.center{position:absolute;left:120px;right:120px;top:130px;bottom:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.center h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:84px;color:var(--navy);line-height:1.05}
+.center p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--blue);margin-top:12px}
+.row{display:flex;justify-content:center;align-items:flex-start;gap:4%;width:100%;margin-bottom:26px;min-height:120px}
+.row .h{display:flex;flex-direction:column;align-items:center}
+.row .h i{display:block;width:2px;background:#cdb88a}
+.names{font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.8;color:var(--ink);margin-top:22px}
+.flake{display:block;margin:8px auto 18px;width:36px}
+.heart{width:40px;display:block;margin:6px auto 12px}
+/* message pages */
+.content{position:absolute;left:150px;right:150px;top:110px;bottom:105px}
+.rel{font-family:'Cormorant Garamond',serif;font-weight:600;text-transform:uppercase;letter-spacing:.3em;font-size:15px;color:var(--blue);text-align:center}
+.name{font-family:'Great Vibes',cursive;font-size:76px;color:var(--navy);text-align:center;line-height:1.05;margin-top:2px}
+.mtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:28px;line-height:1.3;color:var(--navy);text-align:center;margin:0 0 20px}
+.msg p{font-size:19px;line-height:1.62;margin-bottom:.9em}
+.msg ul{list-style:none;margin:0 0 .9em}
+.msg li{font-size:19px;line-height:1.5;padding:4px 0 4px 26px;position:relative}
+.msg li::before{content:"❄";position:absolute;left:2px;top:.3em;font-size:.8em;color:var(--gold)}
+.sig{font-family:'Great Vibes',cursive;font-size:44px;color:var(--navy);text-align:right;margin:0 6px 14px}
+.mclose{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:27px;color:var(--navy);text-align:center;margin:6px 0 16px}
+.ps{border-top:1px solid rgba(184,146,74,.45);padding-top:16px;margin-top:4px}
+.content.c2{top:175px}
+.cont{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--blue);text-align:center;margin-bottom:22px}
+.pno{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--blue);letter-spacing:.2em}
+/* photo pages */
+.photo{position:absolute;left:90px;right:90px;top:80px;bottom:80px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.photo img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;padding:12px 12px 14px;border-radius:3px;box-shadow:0 10px 30px -8px rgba(30,50,70,.4)}
+.photo.cap img{max-height:calc(100% - 70px)}
+.photo .fc{font-family:'Great Vibes',cursive;font-size:40px;color:var(--navy);margin-top:14px}
+.tribute{position:absolute;left:110px;right:110px;top:80px;bottom:80px;display:flex;flex-direction:column;align-items:center}
+.tribute .timg{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.tribute img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;padding:12px;border-radius:3px;box-shadow:0 10px 30px -8px rgba(30,50,70,.4)}
+</style></head><body><div id="root"></div>
+<script>
+const PAGES = [
+  {type:"cover"},
+  {type:"section", title:"From Your Children", note:"with all our love"},
+  {type:"msg", from:"Scott", rel:"Your son", sig:"Scott", title:"Faith, the Beatles & a Southern Wind", body:[
+    "I think the overall thing that sticks with me about you, Mom, is the thought that you can do anything you want. You would recall your past in growing up, your lack of resources and opportunity. I think in your own way, subconsciously, you were imparting us to not let circumstances dictate what happens to us in life. You valued education and opportunity and what it could bring. I think you referred to yourself as a “frustrated teacher” as I think you admired Julie Miller who was my teacher at KMS and one of your classmates. And look at what you did with limited opportunities in the legal field. I want to interview you and talk about your past and childhood and get it recorded. I flew to Florida awhile back to take care of some condo business, and you and I drove across Alligator Alley, and you told me things I never had heard before. I don’t think your stories of poverty existed when you were a very young girl. If I recall, that started after your father passed (tragic story) and the choices Grandma Emerick made. Those choices become very understandable considering what happened, the responsibilities she had at the time with a young family and the social safety net at that time.",
+    "You, probably unknowingly, influenced me in two major areas in my life, that being faith and the Beatles. Now, I’m not placing those two things on the same level by any means. I don’t know who it was that got us to St. John when you and Dad were young parents, but what a life changing thing for me. I occasionally feel bad that I don’t have a “story” like many do. I wasn’t always sure having God in your life was a good enough “story”, but I think it is and I’m thankful to you for that.",
+    "On the other influence, how did you afford or what priorities did you make to have that huge stereo counsel?",
+    "I suppose also your sense of adventure. It’s hard to recall if you had that prior to the divorce, but no question you had it afterward. Your zest for life is inspiring, as is Dad’s. I subconsciously plan on a long existence due to seeing them, though I know that only the Father knows when it’s time to go home. You were intentional with your family and especially the grandchildren. You were also unpredictable, but in a fun way. You would call and say you were coming up, so we’d tell the kids “there must be a southern wind blowing, granny’s coming north.” Occasionally you’d have to change your plans, and we’d say, “well, had a wind change.”"
+  ], ps:[
+    "P.S. A couple of things that bring me a smile. First, as you’re reading the paper and all of a sudden start swinging it back and forth and there is Barney lying innocently on the floor, but we all know he cut one. Second one, and it is so you. We had a television show on one time, and it had Hawaiian hula dancers. You watched that and said, “you know, I wonder if I sometimes have Hawaiian blood in me. Those dancers just move me somehow!” WHAT??!! 🙂 I think we all know the English and other European roots of the family, but even as I write this, I am smiling. Final item, when you would travel, you’d come back with the accent! Italy, you’d talk with your hands in a slight Italian-American accent. Same with England or Ireland. Now, I’m not poking fun but viewing it as you immersing yourself in life and culture and truth be told, I can have some of those characteristics as well. Ok, better end it here."
+  ]},
+  {type:"photo", src:"art/scott_3.jpg", cap:"From Scott"},
+  {type:"photo", src:"art/scott_1.jpg", cap:"From Scott"},
+  {type:"photo", src:"art/scott_2.jpg", cap:"From Scott"},
+  {type:"photo", src:"art/scott_4.jpg", cap:"From Scott"},
+  {type:"photo", src:"art/scott_5.jpg", cap:"From Scott"},
+  {type:"photo", src:"art/scott_6.jpg", cap:"From Scott"},
+  {type:"photo", src:"art/scott_8.jpg", cap:"From Scott"},
+  {type:"photo", src:"art/scott_7.jpg", cap:"From Scott"},
+  {type:"msg", from:"Robin", rel:"Your daughter", sig:"Robin", title:"You Always Told Us We Could", body:["For me you were someone who always told us we \u201ccould\u201d do whatever we wanted. We can get out of Kendallville and make our own life if we choose. I certainly got my affinity to baking from you and that tradition has been passed to Gabriela I\u2019m happy to say.", "Some great memories of Christmas morning and Easter, especially in those groovy 1970\u2019s matching outfits for church. Memories of my overseeing the amount of onions you put in any given dish and you never got mad at me for that.", "Giving us the freedom to grow up and do what we want without a lot of interference.", "I have loved seeing you blossom with your grandkids. You never missed a birthday or a Hallmark holiday.", "Frank and I both enjoyed all of our South Florida time together giving us a chance as adults to really get to know each other. And last Christmas is our new memory but one that will live on past all of us. I\u2019ve not been great with expressing myself but as long as I am on the earth I will continue to try.", "Love you"], close:"Merry Christmas, Mom ❤️🎄"},
+  {type:"photo", src:"art/robin_v1964.jpg", cap:"Robin — 1 month"},
+  {type:"photo", src:"art/robin_vcake.jpg", cap:"From Robin"},
+  {type:"photo", src:"art/robin_5.jpg", cap:"From Robin"},
+  {type:"photo", src:"art/robin_6.jpg", cap:"From Robin"},
+  {type:"photo", src:"art/robin_4.jpg", cap:"From Robin"},
+  {type:"photo", src:"art/robin_7.jpg", cap:"From Robin"},
+  {type:"photo", src:"art/robin_1.jpg", cap:"From Robin"},
+  {type:"photo", src:"art/robin_2.jpg", cap:"From Robin"},
+  {type:"photo", src:"art/robin_3.jpg", cap:"From Robin"},
+  {type:"msg", from:"Steve", rel:"Your son", title:"Every Time, You Were There", body:["I have so many memories to choose from but here are some that stand out and are in no particular order.", "- When we spent a week in Atlanta MI at the cabin. Mackinac Island and the fort. Riding the tandem bike around the island.", "- The time you said in a casual conversation how you liked shots of tequila. I was thinking, “Who is this?”", "- I remember when you and Robin picked me up in Orlando to literally save my life.", "- The numerous phone calls to let me vent on my life and how you did not judge me.", "- The numerous Oktoberfest, especially the one where I videoed you falling off the bench.", "- First night euphoria at the Delray Condo.", "- Watching you make my children homemade buttermilk pancakes on our weekends together.", "- I think what I think of most is just how you have been there for me and my family, every time."]},
+  {type:"photo", src:"art/steve_5.jpg", cap:"From Steve"},
+  {type:"photo", src:"art/steve_3.jpg", cap:"From Steve"},
+  {type:"photo", src:"art/steve_4.jpg", cap:"From Steve"},
+  {type:"photo", src:"art/steve_6.jpg", cap:"From Steve"},
+  {type:"photo", src:"art/steve_1.jpg", cap:"From Steve"},
+  {type:"photo", src:"art/steve_2.jpg", cap:"From Steve"},
+  {type:"section", title:"From Your Children-in-Law", note:"grateful to call you Mom", inlaws:true},
+  {type:"msg", from:"Cindy", rel:"Your daughter-in-law", title:"Bloomington Weekends & Nashville Shopping", body:[
+    "I have so many fond memories of you. The ones I want to share are from the time right after I first joined the family. Scott and I spent so many fun weekends with you and Lynn in Bloomington. I was just setting up a household, and you and I spent so much time together shopping in Nashville. I will always cherish that time together."
+  ]},
+  {type:"photo", src:"art/cindy_2.jpg", cap:"From Cindy"},
+  {type:"photo", src:"art/cindy_1.jpg", cap:"From Cindy"},
+  {type:"msg", from:"Frank", rel:"Your son-in-law", title:"Lazy Sundays, Belgian Beer & the Best Company", body:["Some of my favorite memories with you are the simplest ones: sitting with you, Lynn and Robin at a high-top table at Barrel of Monks, whiling away a lazy Sunday afternoon with nowhere else we needed to be. You always ordered the same thing, an Abbey Terno, a Belgian dubbel. You\u2019d settle in with it like an old friend while the rest of us indulged in our own favorite suds. There was no occasion, nothing to celebrate and no plan for the rest of the day, just good beer, easy conversation and laughter that came without trying. Afternoons like that are the ones I treasure most, even more so now that we\u2019ve moved away. Looking back, I realize those unhurried Sundays weren\u2019t about the beer or the place at all. They were about being together, and about how lucky I am to call you family."], close:"Here\u2019s to the next round, Pat! \ud83c\udf7a\u2764\ufe0f"},
+  {type:"photo", src:"art/frank_1.jpg", cap:"From Frank"},
+  {type:"photo", src:"art/frank_2.jpg", cap:"From Frank"},
+  {type:"photo", src:"art/frank_3.jpg", cap:"From Frank"},
+  {type:"photo", src:"art/frank_4.jpg", cap:"From Frank"},
+  {type:"msg", from:"Annie", rel:"Your daughter-in-law", title:"Ten Years of Memories, Laughter & a Little Mischief!", body:["Where do I begin? It's hard to believe it's been ten eventful years since we met! I think I knew almost instantly that you and I were going to have a special relationship. And what a wonderful ten years it's been!", "From our many outings, sharing fine wines and spirits, to our Cape Cod adventure (including your unforgettable rickshaw exit while tailgating in the parking lot!). And who could forget our Margaritaville weekend, playing murder mystery detective and that infamous generous pour… which we won't discuss! LOL!", "Through all the laughter, adventures, and private conversations, we've created so many wonderful memories. And to think, it all started because Steve \"met a nurse\"!", "Here's to ten wonderful years, countless laughs, and many more memories and adventures ahead!"], close:"Cheers to you, Pat! ❤️🥂"},
+  {type:"photo", src:"art/annie_1.jpg", cap:"From Annie"},
+  {type:"photo", src:"art/annie_2.jpg", cap:"From Annie"},
+  {type:"section", title:"From Your Grandchildren", note:"for our Grandma"},
+  {type:"msg", from:"Liz", rel:"Your granddaughter", title:"Summers of Horses, Caves & the Red Swing", body:[
+    "For me, I will remember spending long weeks in the summer with you. Going hiking, exploring caves in southern Indiana, visiting French Lick and of course riding horses. I was a major horse girl and you were able to scratch that itch by giving me lessons.",
+    "I’ll also never forget that Christmas we all spent in your house.",
+    "Other memories I have:",
+    "- the red swing", "- all your cats", "- Lynn’s IU room",
+    "- the “scary” stairs you could look through", "- playing outside amongst all your trees",
+    "- eating tiny boxes of cereal for breakfast", "- watching basketball in the living room"
+  ]},
+  {type:"photo", src:"art/liz_1.jpg", cap:"From Liz"},
+  {type:"photo", src:"art/liz_2.jpg", cap:"From Liz"},
+  {type:"photo", src:"art/liz_3.jpg", cap:"From Liz"},
+  {type:"msg", from:"Alex", rel:"Your grandson", title:"Adventures at Granny’s House", body:["As a kid, going to your house was always such a treat. You always made sure that there was an adventure and activity to do. The one that sticks out most was driving down to Holiday World and riding water slides and roller coasters."]},
+  {type:"photo", src:"art/alex_2.jpg", cap:"From Alex"},
+  {type:"photo", src:"art/alex_3.jpg", cap:"From Alex"},
+  {type:"photo", src:"art/alex_1.jpg", cap:"From Alex"},
+  {type:"msg", from:"Austin", rel:"Your grandson", title:"Summers at McCormick Creek", body:[
+    "Granny, some of my fondest memories are visiting you and Grandpa in the summers. Walking the trails of McCormick Creek, or just hanging around with the old cats watching movies. Merry Christmas and thanks for everything."
+  ]},
+  {type:"photo", src:"art/austin_3.jpg", cap:"From Austin"},
+  {type:"photo", src:"art/austin_4.jpg", cap:"From Austin"},
+  {type:"photo", src:"art/austin_1.jpg", cap:"From Austin"},
+  {type:"photo", src:"art/austin_2.jpg", cap:"From Austin"},
+  {type:"msg", from:"Gabriela", rel:"Your granddaughter", title:"All of Your Dualities", body:["Mamaw, you are truly someone special to me. It’s tough to put into words why, because even as we both get older, I continue to learn new things about you that fascinate me. I’ve come to better understand who you are and deeply respect how much you have accomplished. I have countless memories with you; I was really lucky to spend so many holidays and summers with you in both Florida and Indiana. You are also the reason I am a cat fanatic.", "You did a wonderful job of teaching me to appreciate the arts and creativity, not just in myself, but, most importantly, in others - and to value the different perspectives that art can offer, even if it doesn't land with my own. I saw this through the artists of Brown County, the little gallery where you worked, and even the art you created in your own home.", "Yet you contrast that artistic side with being a fiercely dedicated sports fan, which I love. Seeing that much heart come from such a tiny person is just charming.", "Additionally, despite never having more than a high school education, you have shown how being well-read, open-minded and curious is one of the best ways to open doors and become a far more interesting person overall; not just in the way you speak, but in how you perceive the world and connect the dots across culture, history, and beyond.", "It’s amazing to think that someone who grew up on a farm - an only child playing with the chickens (and unfortunately having one of your \"friends\" for dinner one night)—turned into the bright, fascinating, social, reflective, and kind matriarch you are today. I love you for it. I don't think you truly know the respect, love and power you have.", "I love your red hair in its many variations, which makes you stand out, and how you always have acrylics or your nails done in some fun, vibrant way. You never chose to conform, and you have always had a wonderful sense of self-expression that I admire. I also love your laugh because it is so genuine and rewarding to hear, even if I'm not the one who made you laugh. I cherish so many memories of baking cookies together in Coral Springs and Indiana, as well as spending time in the backyard in Bloomington with you and the cats, just smelling the trees and dirt and feeling the summer Indiana breeze. You also taught me the importance and admiration of a farmer's market and eating in season.", "Mamaw, you are the type of person I can be comfortably silent with or get lost in the most interesting discussions with, and I love you for all of your dualities."]},
+  {type:"photo", src:"art/gabriela_5.jpg", cap:"From Gabriela"},
+  {type:"photo", src:"art/gabriela_1.jpg", cap:"From Gabriela"},
+  {type:"photo", src:"art/gabriela_2.jpg", cap:"From Gabriela"},
+  {type:"photo", src:"art/gabriela_6.jpg", cap:"From Gabriela"},
+  {type:"photo", src:"art/gabriela_3.jpg", cap:"From Gabriela"},
+  {type:"photo", src:"art/gabriela_4.jpg", cap:"From Gabriela"},
+  {type:"msg", from:"Colton", rel:"Your grandson", title:"Holiday Visits & Measuring Up", body:["Grandma, some of my best memories are me, dad, Annie, and Dax kitty going down to see you during Thanksgiving and Christmas. I always look forward to seeing how much taller I have gotten than you. I wish you a merry Christmas and hope you have a great time!"]},
+  {type:"photo", src:"art/colton_3.jpg", cap:"From Colton"},
+  {type:"photo", src:"art/colton_2.jpg", cap:"From Colton"},
+  {type:"photo", src:"art/colton_1.jpg", cap:"From Colton"},
+  {type:"tribute", from:"Kaily", rel:"Your granddaughter", src:"art/kaily.jpg"},
+  {type:"photo", src:"art/kaily_2.jpg"},
+  {type:"section", title:"Just You, Mom", note:"the heart of our family"},
+  {type:"photo", src:"art/photo_horse.jpg"},
+  {type:"photo", src:"art/pat_dog.jpg"},
+  {type:"photo", src:"art/pat_dance.jpg"},
+  {type:"section", title:"Our Family Through the Years", note:"so many gatherings, so much love"},
+  {type:"photo", src:"art/family_07.jpg"},
+  {type:"photo", src:"art/family_06.jpg"},
+  {type:"photo", src:"art/family_11.jpg"},
+  {type:"photo", src:"art/family_08.jpg"},
+  {type:"photo", src:"art/family_12.jpg"},
+  {type:"photo", src:"art/family_05.jpg"},
+  {type:"photo", src:"art/family_10.jpg"},
+  {type:"photo", src:"art/family_01.jpg"},
+  {type:"photo", src:"art/family_03.jpg"},
+  {type:"photo", src:"art/family_13.jpg"},
+  {type:"photo", src:"art/family_04.jpg"},
+  {type:"photo", src:"art/family_02.jpg"},
+  {type:"photo", src:"art/family_09.jpg"},
+  {type:"section", title:"From Your Husband", note:"for my dearest Patricia Ann", husband:true},
+  {type:"msg", from:"Lynn", rel:"Your husband", sig:"Lynn", title:"My Soul Mate & Best Friend", body:["How lucky am I to have found my soul mate, best friend and love of my life all rolled up into one amazing woman. May we have many more Christmases together, my dearest Patricia Ann."]},
+  {type:"photo", src:"art/lynn_1.jpg", cap:"From Lynn"},
+  {type:"photo", src:"art/lynn_2.jpg", cap:"From Lynn"},
+  {type:"closing"}
+];
+
+/* ======== COVER ART ======== */
+const IMG={o1:[308,396],o2:[334,424],o3:[320,422],o4:[310,403]};
+const gy=x=>796-291*((x-848)/848)**2+6;
+const LARGE=[[424,290,55,'o1',0.4],[848,290,55,'o2',0.8],[1272,290,55,'o3',1.2]];
+const SMALL=[[88,140,130,'o4',1.7],[200,140,320,'o3',1.9],[636,150,390,'o1',2.1],[1060,150,390,'o4',2.3],[1496,140,320,'o2',2.5],[1608,140,130,'o1',2.7]];
+function coverSVG(){
+  let o="";
+  [...LARGE,...SMALL].forEach(([x,w,rib,k,d],i)=>{
+    const [iw,ih]=IMG[k],h=w*ih/iw,ay=gy(x);
+    o+=`<g class="orn" style="transform-origin:${x}px ${ay}px;animation-delay:${d}s,${((i*0.37)%2).toFixed(2)}s">
+      <line x1="${x}" y1="${ay}" x2="${x}" y2="${ay+rib+4}" stroke="${['#d8c08a','#a9c1d6','#c9d6b8'][i%3]}" stroke-width="${w>200?5:3.5}" stroke-linecap="round"/>
+      <image href="art/${k}.png" x="${x-w/2}" y="${ay+rib}" width="${w}" height="${h.toFixed(1)}"/></g>`;
+  });
+  return `<svg viewBox="0 0 1696 2528"><defs><radialGradient id="g"><stop offset="0" stop-color="#fff6d0" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient></defs>
+    <image href="art/cover_base.jpg" width="1696" height="2528"/><circle class="glow" cx="848" cy="355" r="150" fill="url(#g)"/>${o}</svg>`;
+}
+/* hanging snowflakes for section pages: n ornaments, sizes in px */
+function hangRow(list){
+  return `<div class="row">${list.map(([k,w,rib,d],i)=>`<div class="h" style="animation-delay:${d}s,${(i*.4)%2}s"><i style="height:${rib}px"></i><img src="art/${k}.png" style="width:${w}px" alt=""></div>`).join("")}</div>`;
+}
+
+/* ======== BUILD ======== */
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function renderBody(a){let h="",L=false;for(const s of a){if(s.startsWith("- ")){if(!L){h+="<ul>";L=true}h+=`<li>${esc(s.slice(2))}</li>`}else{if(L){h+="</ul>";L=false}h+=`<p>${esc(s)}</p>`}}return h+(L?"</ul>":"")}
+const flake=`<svg class="flake" viewBox="0 0 40 40"><g stroke="#b8924a" stroke-width="1.6" stroke-linecap="round" fill="none">${[0,60,120].map(r=>`<g transform="rotate(${r} 20 20)"><path d="M20 3V37M20 9l-4-4M20 9l4-4M20 31l-4 4M20 31l4 4"/></g>`).join("")}</g><circle cx="20" cy="20" r="2.2" fill="#b8924a"/></svg>`;
+function pageHTML(p){
+  if(p.type==="cover") return `<div class="blur"></div><div class="art"><div class="frame">${coverSVG()}<div class="t"><h1>Merry Christmas</h1><div class="sub">Mom &amp; Grandma</div></div></div></div>`;
+  if(p.type==="section"){
+    const kids=p.title.includes("Children");
+    const row=p.inlaws?hangRow([['o4',62,34,.3],['o2',62,34,.6]]):kids?hangRow([['o1',74,26,.3],['o2',74,26,.6],['o3',74,26,.9]])
+                  :hangRow([['o4',42,40,.3],['o3',42,64,.45],['o1',42,84,.6],['o4',42,84,.75],['o2',42,64,.9],['o1',42,40,1.05]]);
+    if(p.husband) return `<div class="bgpaper"></div><div class="center">${hangRow([['o2',70,40,.3],['o1',70,40,.6]])}<h2>${p.title}</h2><svg class="heart" viewBox="0 0 40 36" style="width:46px;margin:6px auto 0;display:block"><path d="M20 34 C 8 25, 2 18, 2 11 A 9 9 0 0 1 20 7 A 9 9 0 0 1 38 11 C 38 18, 32 25, 20 34 Z" fill="none" stroke="#b8924a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 28 C 12 22, 8 17, 8 12.5 A 5.5 5.5 0 0 1 20 11 A 5.5 5.5 0 0 1 32 12.5 C 32 17, 28 22, 20 28 Z" fill="#c9a2a2" opacity=".55"/></svg><p>${p.note}</p></div>`;
+    return `<div class="bgpaper"></div><div class="center">${row}<h2>${p.inlaws?'From Your<br><span style="white-space:nowrap">Children-in-Law</span>':p.title}</h2><p>${p.note}</p></div>`;
+  }
+  if(p.type==="tribute") return `<div class="bgpaper"></div><div class="tribute"><div class="rel">${p.rel}</div><div class="name">${p.from}</div><svg class="heart" viewBox="0 0 40 36"><path d="M20 34 C 8 25, 2 18, 2 11 A 9 9 0 0 1 20 7 A 9 9 0 0 1 38 11 C 38 18, 32 25, 20 34 Z" fill="none" stroke="#b8924a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 28 C 12 22, 8 17, 8 12.5 A 5.5 5.5 0 0 1 20 11 A 5.5 5.5 0 0 1 32 12.5 C 32 17, 28 22, 20 28 Z" fill="#c9a2a2" opacity=".55"/></svg><div class="timg"><img data-src="${p.src}" alt=""></div></div>`;
+  if(p.type==="photo") return `<div class="bgpaper"></div><div class="photo"><figure><img data-src="${p.src}" alt="">${p.cap?`<figcaption>${p.cap}</figcaption>`:""}</figure></div>`;
+  if(p.type==="closing"){
+    const n=PAGES.filter(q=>(q.type==="msg"||q.type==="tribute")&&q.from!=="Lynn").map(q=>q.from), i=n.indexOf("Liz"), hb=PAGES.some(q=>q.from==="Lynn");
+    return `<div class="bgpaper"></div><div class="center">${flake}<h2>We love you</h2><p>Merry Christmas, Mom &amp; Grandma</p><div class="names">${n.slice(0,i).join(" · ")}<br>${n.slice(i).join(" · ")}${hb?"<br>&amp; Lynn":""}</div></div>`;
+  }
+  let h=`<div class="bgpaper"></div><div class="content"><div class="rel">${p.rel}</div><div class="name">${p.from}</div>${flake}<div class="msg">`;
+  if(!p.body) h+=`<div class="soon"><img src="art/o2.png" alt="">${p.from}’s message is on its way…</div>`;
+  else{if(p.title)h+=`<div class="mtitle">${esc(p.title)}</div>`;h+=renderBody(p.body);if(p.close)h+=`<div class="mclose">${esc(p.close)}</div>`;if(p.sig)h+=`<div class="sig">${p.sig}</div>`;if(p.ps)h+=`<div class="ps">${renderBody(p.ps)}</div>`;}
+  return h+`</div></div><div class="more">Scroll for more ↓</div>`;
+}
+
+
+const HEART=`<svg class="heart" viewBox="0 0 40 36"><path d="M20 34 C 8 25, 2 18, 2 11 A 9 9 0 0 1 20 7 A 9 9 0 0 1 38 11 C 38 18, 32 25, 20 34 Z" fill="none" stroke="#b8924a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 28 C 12 22, 8 17, 8 12.5 A 5.5 5.5 0 0 1 20 11 A 5.5 5.5 0 0 1 32 12.5 C 32 17, 28 22, 20 28 Z" fill="#c9a2a2" opacity=".55"/></svg>`;
+const root=document.getElementById("root");
+function sheet(cls,html){const d=document.createElement("div");d.className="sheet "+(cls||"");d.innerHTML=html;root.appendChild(d);return d;}
+function blocks(arr){const out=[];let L=null;for(const s of arr){if(s.startsWith("- ")){if(!L){L=[];out.push({ul:L})}L.push(s.slice(2))}else{L=null;out.push({p:s})}}return out;}
+function blockHTML(b){return b.ul?`<ul>${b.ul.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>${esc(b.p)}</p>`}
+function msgSheets(p){
+  // flatten into renderable items
+  const items=[];
+  if(p.title) items.push(`<div class="mtitle">${esc(p.title)}</div>`);
+  for(const b of blocks(p.body||[])) items.push(blockHTML(b));
+  if(p.close) items.push(`<div class="mclose">${esc(p.close)}</div>`);
+  if(p.sig) items.push(`<div class="sig">${p.sig}</div>`);
+  if(p.ps){ const pb=blocks(p.ps); pb.forEach((b,i)=>items.push((i===0?'<div class="ps">':'<div>')+blockHTML(b)+'</div>')); }
+  let first=true, i=0, n=0; const made=[];
+  while(i<items.length){
+    const head=first?`<div class="rel">${p.rel}</div><div class="name">${p.from}</div>${flake}`:`<div class="cont">${p.from}, continued</div>`;
+    const d=sheet("",`<div class="bg"></div><div class="content ${first?"":"c2"}"><div class="inner">${head}<div class="msg"></div></div></div>`);
+    const box=d.querySelector(".content"), msg=d.querySelector(".msg"); let placed=0;
+    while(i<items.length){
+      const before=msg.innerHTML; msg.insertAdjacentHTML("beforeend",items[i]);
+      if(d.querySelector(".inner").scrollHeight>box.clientHeight){
+        msg.innerHTML=before;
+        // split an oversized paragraph across sheets by sentences
+        if(placed===0 || /^<p>/.test(items[i])){
+          const m=items[i].match(/^<p>([\s\S]*)<\/p>$/);
+          if(m){ const sents=m[1].match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g)||[m[1]]; let k=0;
+            while(k<sents.length){ const t=msg.innerHTML; msg.insertAdjacentHTML("beforeend",`<p>${sents.slice(0,k+1).join("")}</p>`);
+              const over=d.querySelector(".inner").scrollHeight>box.clientHeight; msg.innerHTML=t; if(over)break; k++; }
+            if(k>0){ msg.insertAdjacentHTML("beforeend",`<p style="margin-bottom:0">${sents.slice(0,k).join("")}</p>`); items[i]=`<p>${sents.slice(k).join("")}</p>`; placed++; }
+          }
+        }
+        break;
+      }
+      i++; placed++;
+    }
+    if(placed===0){ msg.insertAdjacentHTML("beforeend",items[i]); i++; } // safety
+    made.push(d); first=false;
+  }
+  return made;
+}
+async function build(){
+  for(const p of PAGES){
+    if(p.type==="cover"){ sheet("cov",`<div class="blur"></div><div class="frame">${coverSVG()}<div class="t"><h1>Merry Christmas</h1><div class="sub">Mom &amp; Grandma</div></div></div>`); continue; }
+    if(p.type==="section"||p.type==="closing"){ const h=pageHTML(p).replace('<div class="bgpaper"></div>','<div class="bg"></div>'); sheet("",h); continue; }
+    if(p.type==="photo"){ sheet("",`<div class="bg"></div><div class="photo ${p.cap?"cap":""}"><img src="${p.src}">${p.cap?`<div class="fc">${p.cap}</div>`:""}</div>`); continue; }
+    if(p.type==="tribute"){ sheet("",`<div class="bg"></div><div class="tribute"><div class="rel">${p.rel}</div><div class="name">${p.from}</div>${HEART}<div class="timg"><img src="${p.src}"></div></div>`); continue; }
+    msgSheets(p);
+  }
+  // inline-style husband heart sizing kept from pageHTML
+  await Promise.all([...document.images].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+  document.body.dataset.ready="1";
+}
+Promise.all(["76px 'Great Vibes'","19px Lora","italic 19px Lora","italic 600 28px 'Cormorant Garamond'","600 15px 'Cormorant Garamond'","italic 500 28px 'Cormorant Garamond'","23px 'Cormorant Garamond'"].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(build);
+
+</script></body></html>
